@@ -75,7 +75,7 @@ Partial Class frmLogin
         ' lb1Password
         ' 
         lb1Password.AutoSize = True
-        lb1Password.Location = New Point(33, 136)
+        lb1Password.Location = New Point(23, 167)
         lb1Password.Name = "lb1Password"
         lb1Password.Size = New Size(87, 25)
         lb1Password.TabIndex = 3
@@ -84,7 +84,7 @@ Partial Class frmLogin
         ' txtPassword
         ' 
         txtPassword.Font = New Font("Segoe UI", 11F)
-        txtPassword.Location = New Point(270, 124)
+        txtPassword.Location = New Point(270, 155)
         txtPassword.Name = "txtPassword"
         txtPassword.Size = New Size(320, 37)
         txtPassword.TabIndex = 4
@@ -93,7 +93,7 @@ Partial Class frmLogin
         ' chkShowPassword
         ' 
         chkShowPassword.AutoSize = True
-        chkShowPassword.Location = New Point(270, 178)
+        chkShowPassword.Location = New Point(280, 222)
         chkShowPassword.Name = "chkShowPassword"
         chkShowPassword.Size = New Size(157, 29)
         chkShowPassword.TabIndex = 5
@@ -104,7 +104,7 @@ Partial Class frmLogin
         ' 
         btnLogin.BackColor = Color.FromArgb(CByte(27), CByte(54), CByte(93))
         btnLogin.ForeColor = Color.White
-        btnLogin.Location = New Point(297, 377)
+        btnLogin.Location = New Point(55, 412)
         btnLogin.Name = "btnLogin"
         btnLogin.Size = New Size(320, 40)
         btnLogin.TabIndex = 6
@@ -115,7 +115,7 @@ Partial Class frmLogin
         ' 
         lb1Error.AutoSize = True
         lb1Error.ForeColor = Color.Firebrick
-        lb1Error.Location = New Point(672, 385)
+        lb1Error.Location = New Point(457, 420)
         lb1Error.Name = "lb1Error"
         lb1Error.Size = New Size(31, 25)
         lb1Error.TabIndex = 7

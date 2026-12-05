@@ -80,7 +80,7 @@ Partial Class frmSplash
         ' lb1Status
         ' 
         lb1Status.AutoSize = True
-        lb1Status.Location = New Point(72, 139)
+        lb1Status.Location = New Point(58, 166)
         lb1Status.Name = "lb1Status"
         lb1Status.Size = New Size(203, 25)
         lb1Status.TabIndex = 4
@@ -110,7 +110,7 @@ Partial Class frmSplash
         ' lb1Welcome
         ' 
         lb1Welcome.AutoSize = True
-        lb1Welcome.Location = New Point(94, 288)
+        lb1Welcome.Location = New Point(58, 335)
         lb1Welcome.Name = "lb1Welcome"
         lb1Welcome.Size = New Size(249, 25)
         lb1Welcome.TabIndex = 7
@@ -120,7 +120,7 @@ Partial Class frmSplash
         ' lb1Version
         ' 
         lb1Version.AutoSize = True
-        lb1Version.Location = New Point(72, 350)
+        lb1Version.Location = New Point(36, 559)
         lb1Version.Name = "lb1Version"
         lb1Version.Size = New Size(113, 25)
         lb1Version.TabIndex = 8
@@ -129,7 +129,7 @@ Partial Class frmSplash
         ' lb1Copyright
         ' 
         lb1Copyright.AutoSize = True
-        lb1Copyright.Location = New Point(97, 408)
+        lb1Copyright.Location = New Point(36, 593)
         lb1Copyright.Name = "lb1Copyright"
         lb1Copyright.Size = New Size(237, 25)
         lb1Copyright.TabIndex = 9
@@ -137,7 +137,7 @@ Partial Class frmSplash
         ' 
         ' picSpinner
         ' 
-        picSpinner.Location = New Point(176, 237)
+        picSpinner.Location = New Point(227, 240)
         picSpinner.Name = "picSpinner"
         picSpinner.Size = New Size(48, 48)
         picSpinner.TabIndex = 10
