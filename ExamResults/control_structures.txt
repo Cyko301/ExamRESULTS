@@ -1,0 +1,36 @@
+PROJECT: ExamResults Portal
+FILE: control_structures.txt
+
+Form: frmSplash.vb 
+
+1. Selection / Decision-Making Structures
+- If...Then Statement (Keyboard Shortcut in frmSplash_KeyDown):
+  Checks `If e.KeyCode = Keys.Escape Then` so the user can press the Escape key to immediately close the application (`Application.Exit()`).
+
+2. Exception & Resource Management Structures
+- Try...Catch Block (Database Connection Check in TestDatabaseConnectionAsync):
+  Wraps the `.env` loading and asynchronous MySQL connection test in a `Try` block. If the connection succeeds, it updates the status UI and opens `frmLogin`; if it fails, `Catch ex As Exception` stops the animation timer and displays the connection error on `lblStatus`.
+
+- Using...End Using Blocks (Resource Disposal):
+  Automatically disposes of graphics and database resources—specifically `bgPen` and `activePen` (Pen objects in `picSpinner_Paint`) and `conn` (MySqlConnection in `TestDatabaseConnectionAsync`)—when each block finishes.
+
+
+Form: frmLogin.vb 
+
+1. Selection / Decision-Making Structures
+- If...Then Statement (Input Validation in btnLogin_Click):
+  Checks `If String.IsNullOrEmpty(username) OrElse String.IsNullOrEmpty(password) Then`. If either field is blank, it calls ShowError() and exits the subroutine early using `Return`.
+
+- If...Then...Else Statement (Authentication Check in btnLogin_Click):
+  Checks `If Await reader.ReadAsync() Then` to determine whether the database query returned a matching user record. If True, it reads the user's fullName and role; otherwise (Else), it displays an invalid credentials error message.
+
+2. Iteration / Looping Structures
+- For Each...Next Loop (Hexadecimal Conversion in ComputeSha256Hash):
+  Uses `For Each b As Byte In bytes` to iterate through every byte in the SHA-256 hash array and append its 2-character hexadecimal value (`b.ToString("x2")`) to the StringBuilder.
+
+3. Exception & Resource Management Structures
+- Try...Catch...Finally Block (Error Handling in btnLogin_Click):
+  Wraps the database connection and query execution in a `Try` block, catches any connection or SQL failures in `Catch ex As Exception` to display a user-friendly error, and uses `Finally` to guarantee `btnLogin` is re-enabled and reset to "Sign In".
+
+- Using...End Using Blocks (Resource Disposal):
+  Automatically closes and disposes of unmanaged resources—specifically `conn` (MySqlConnection), `cmd` (MySqlCommand), `reader` (MySqlDataReader), and `sha256Hash` (SHA256)—once execution leaves each block.

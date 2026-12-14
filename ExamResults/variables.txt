@@ -1,0 +1,50 @@
+PROJECT: ExamResults Portal
+FILE: variables.txt
+
+ Form: frmSplash.vb
+
+1. Class-Level Fields
+- dots (Integer): Tracks the current animated dot count (0 to 3) displayed on lblDots during loading.
+- spinnerAngle (Single): Stores the current rotation angle (in degrees, 0 to 360) for drawing the animated loading spinner arc.
+
+2. Sub: picSpinner_Paint
+- rect (Rectangle): Defines the bounding rectangle dimensions for drawing the circular background track and active spinner arc.
+- bgPen (Pen): Drawing pen used to render the light gray background circle of the spinner.
+- activePen (Pen): Drawing pen with rounded caps used to render the dark blue rotating spinner arc.
+
+3. Function: TestDatabaseConnectionAsync
+- host (String): Stores the database server host address loaded from the DB_HOST environment variable.
+- port (String): Stores the database port number loaded from the DB_PORT environment variable.
+- dbName (String): Stores the database name loaded from the DB_NAME environment variable.
+- dbUser (String): Stores the database username loaded from the DB_USER environment variable.
+- dbPass (String): Stores the database password loaded from the DB_PASS environment variable.
+- connStr (String): Combines the environment variables into a formatted MySQL connection string.
+- conn (MySqlConnection): Manages the asynchronous test connection to verify database availability.
+- loginForm (frmLogin): Instance of the login form created and displayed once the database connection succeeds.
+- ex (Exception): Captures any connection failure details inside the Catch block to display on lblStatus.
+
+
+Form: frmLogin.vb 
+
+1. Sub: btnLogin_Click
+- username (String): Stores the trimmed Staff ID or Registration Number entered in txtUsername.
+- password (String): Stores the raw password entered in txtPassword.
+- connStr (String): Builds the MySQL connection string using environment variables loaded from the .env file (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS).
+- hashedInput (String): Stores the SHA-256 hashed version of the user's password for secure comparison.
+- conn (MySqlConnection): Manages the asynchronous connection to the MySQL database.
+- sql (String): Holds the parameterized SQL SELECT query to retrieve user_id, full_name, and role from the users table.
+- cmd (MySqlCommand): Executes the SQL query with bound parameters (@username and @password).
+- reader (MySqlDataReader): Asynchronously reads the matching user record returned by the database.
+- fullName (String): Stores the authenticated user's full name retrieved from the database.
+- role (String): Stores the authenticated user's system role retrieved from the database.
+- ex (Exception): Captures any runtime or database exception details inside the Catch block.
+
+2. Function: ComputeSha256Hash
+- rawData (String - Parameter): Receives the plain-text string to be hashed.
+- sha256Hash (SHA256): Instance of the cryptographic SHA256 algorithm used to compute the hash.
+- bytes (Byte()): Byte array storing the computed SHA-256 hash bytes of the UTF-8 encoded input.
+- builder (StringBuilder): Efficiently builds the final lowercase hexadecimal string representation of the hash.
+- b (Byte): Loop variable representing each individual byte in the bytes array.
+
+3. Sub: ShowError
+- message (String - Parameter): Receives the error message text to display in lblError.
