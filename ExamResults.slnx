@@ -1,3 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="control_structures.txt" />
+    <File Path="variables.txt" />
+  </Folder>
   <Project Path="ExamResults/ExamResults.vbproj" />
 </Solution>
